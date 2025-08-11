@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz z cyberbezpieczeństwa – 3 pytania</title>
+  <meta name="description" content="Szybki quiz z cyberbezpieczeństwa (3 pytania). Po wysłaniu wynik trafia na e‑mail przez Formspree." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #10172b;
+      --ink: #e8eefc;
+      --muted: #a7b0c5;
+      --acc: #4f7cff;
+      --acc2: #00d0a3;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 800px at 10% -10%, #0f1a3b 0%, var(--bg) 50%), var(--bg);
+      color: var(--ink);
+      display: grid; place-items: center; padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 760px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+    }
+    h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: 0.2px; }
+    p.lead { color: var(--muted); margin: 0 0 20px; }
+    fieldset { border: 0; padding: 0; margin: 22px 0; }
+    legend { font-weight: 700; margin-bottom: 10px; }
+    .q { padding: 18px; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; margin-bottom: 14px; }
+    label.opt { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; cursor: pointer; }
+    label.opt:hover { background: rgba(255,255,255,0.04); }
+    input[type="radio"] { margin-top: 2px; }
+    .row { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+    input[type="text"], input[type="email"] {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: var(--ink);
+    }
+    input::placeholder { color: #9fb2d9; opacity: .7; }
+    .actions { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+    button {
+      appearance: none; border: 0; padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(180deg, var(--acc), #2f55ff); color: white; box-shadow: 0 10px 30px rgba(79,124,255,.35);
+    }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .note { color: var(--muted); font-size: 14px; }
+    .success, .error, .score { border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+    .success { background: rgba(0, 208, 163, .12); border: 1px solid rgba(0,208,163,.35); }
+    .error { background: rgba(255, 92, 92, .12); border: 1px solid rgba(255,92,92,.35); }
+    .score { background: rgba(79,124,255,.12); border: 1px solid rgba(79,124,255,.35); }
+    .foot { color: var(--muted); font-size: 12px; margin-top: 18px; text-align: center; }
+    .hide { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Quiz z cyberbezpieczeństwa</h1>
+      <p class="lead">3 szybkie pytania dla klienta. Po wysłaniu otrzymasz odpowiedzi na e‑mail. <strong>Uwaga:</strong> przed wysyłką wstaw swój endpoint Formspree w kodzie (instrukcja na dole).</p>
+
+      <form id="quiz-form" method="POST" action="https://formspree.io/f/XXXXYYYY" autocomplete="off">
+        <!-- TODO: Podmień action na swój endpoint Formspree: https://formspree.io/f/XXXXYYYY -->
+        <input type="hidden" name="quiz_id" value="quiz-cyber-3-pytania-pl" />
+        <div class="row">
+          <div>
+            <label for="name" class="note">Twoje imię lub firma (opcjonalnie)</label>
+            <input id="name" name="respondent_name" type="text" placeholder="Jan Nowak / Firma Sp. z o.o." />
+          </div>
+          <div>
+            <label for="email" class="note">Twój e‑mail (opcjonalnie)</label>
+            <input id="email" name="respondent_email" type="email" placeholder="twoj@adres.pl" />
+          </div>
+        </div>
+
+        <fieldset class="q">
+          <legend>1) Jakie podejście do haseł jest <em>najbezpieczniejsze</em>?</legend>
+          <label class="opt"><input type="radio" name="q1" value="a" required /> Używanie tego samego hasła do wielu serwisów, dla wygody.</label>
+          <label class="opt"><input type="radio" name="q1" value="b" /> Krótkie hasło + jedna cyfra na końcu, łatwe do zapamiętania.</label>
+          <label class="opt"><input type="radio" name="q1" value="c" /> Unikalne, długie hasła (min. 12‑16 znaków) + menedżer haseł i MFA.</label>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>2) Co jest klasycznym znakiem <em>phishingu</em>?</legend>
+          <label class="opt"><input type="radio" name="q2" value="a" required /> Adres nadawcy podobny do prawdziwego, ale z literówką w domenie.</label>
+          <label class="opt"><input type="radio" name="q2" value="b" /> Wiadomość od znajomego bez linków, wysłana z jego zwykłego adresu.</label>
+          <label class="opt"><input type="radio" name="q2" value="c" /> E‑mail ma logo firmy i formalny podpis.</label>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend>3) Jak podejść do aktualizacji oprogramowania?</legend>
+          <label class="opt"><input type="radio" name="q3" value="a" required /> Instalować tylko, gdy coś przestaje działać.</label>
+          <label class="opt"><input type="radio" name="q3" value="b" /> Włączać regularne, automatyczne aktualizacje z oficjalnych źródeł.</label>
+          <label class="opt"><input type="radio" name="q3" value="c" /> Pobierać „łaty” z forów i blogów społeczności.</label>
+        </fieldset>
+
+        <!-- Honeypot anty‑bot -->
+        <div class="hide">
+          <label>Nie wypełniaj: <input name="website" type="text" /></label>
+        </div>
+
+        <div class="actions">
+          <button id="sendBtn" type="submit">Wyślij odpowiedzi</button>
+          <span class="note">Czas wypełnienia: ok. 1 minuta</span>
+        </div>
+
+        <div id="scoreBox" class="score hide" role="status" aria-live="polite"></div>
+        <div id="msgOk" class="success hide" role="status">Dziękujemy! Odpowiedzi zostały wysłane. Sprawdź swoją skrzynkę.</div>
+        <div id="msgErr" class="error hide" role="alert">Ups, nie udało się wysłać. Spróbuj ponownie za chwilę lub skontaktuj się z nami inną drogą.</div>
+      </form>
+
+      <p class="foot">
+        <strong>Jak to działa?</strong> Ten formularz wysyła dane do <em>Formspree</em> – usługi, która prześle Ci odpowiedzi na e‑mail.
+      </p>
+    </div>
+
+    <p class="foot">Instrukcja konfiguracji: 1) Załóż darmowe konto na formspree.io → utwórz formularz → skopiuj swój <em>endpoint</em> (np. https://formspree.io/f/ABCD1234). 2) W tym pliku podmień atrybut <code>action</code> formularza na swój endpoint. 3) Wgraj plik na hosting statyczny (np. Netlify, GitHub Pages, Vercel). 4) Wyślij link klientowi. 5) Włącz powiadomienia e‑mail w Formspree (opcjonalnie).</p>
+  </div>
+
+  <script>
+    // === KONFIGURACJA ===
+    // WSTAW swój endpoint Formspree zamiast placeholdera poniżej (musi pasować z atrybutem action w <form>):
+    const FORMSPREE_ENDPOINT = document.getElementById('quiz-form').getAttribute('action'); // "https://formspree.io/f/XXXXYYYY"
+
+    // Klucz odpowiedzi do punktacji
+    const CORRECT = { q1: 'c', q2: 'a', q3: 'b' };
+
+    const form = document.getElementById('quiz-form');
+    const scoreBox = document.getElementById('scoreBox');
+    const ok = document.getElementById('msgOk');
+    const err = document.getElementById('msgErr');
+    const btn = document.getElementById('sendBtn');
+
+    function computeScore(fd) {
+      let score = 0;
+      let details = [];
+      ['q1','q2','q3'].forEach((k, idx) => {
+        const given = fd.get(k);
+        const correct = CORRECT[k];
+        const ok = given === correct ? 1 : 0;
+        score += ok;
+        details.push(`Pytanie ${idx+1}: ${ok ? 'DOBRZE' : 'ŹLE'} (Twoja: ${given || '-'}, Poprawna: ${correct})`);
+      });
+      return { score, details: details.join('\n') };
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ok.classList.add('hide'); err.classList.add('hide'); scoreBox.classList.add('hide');
+
+      // Prosty anty‑bot: honeypot
+      const hp = form.querySelector('input[name="website"]').value;
+      if (hp) { return; }
+
+      btn.disabled = true;
+      const fd = new FormData(form);
+      const { score, details } = computeScore(fd);
+      fd.append('score', `${score}/3`);
+      fd.append('score_numeric', String(score));
+      fd.append('details', details);
+      fd.append('timestamp', new Date().toISOString());
+
+      // Pokaż wynik uczestnikowi
+      scoreBox.textContent = `Twój wynik: ${score}/3.`;
+      scoreBox.classList.remove('hide');
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: fd
+        });
+        if (res.ok) {
+          ok.classList.remove('hide');
+          form.querySelectorAll('input, button').forEach(el => el.disabled = true);
+        } else {
+          throw new Error('HTTP ' + res.status);
+        }
+      } catch (e2) {
+        err.classList.remove('hide');
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
